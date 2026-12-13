@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contrail: air freight operations, quote to delivery</title>
+<meta name="description" content="Contrail reads rate requests, builds quotes, books uplift and tracks every milestone for air freight forwarders and GSAs.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div id="top" style="width:100%;overflow-x:clip">
+<div class="pb" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="w" style="display:flex;align-items:center;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px">
+    <a href="#top" style="display:flex;align-items:center;gap:10px">
+      <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M2 18 L28 6" stroke="#0A1A26" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M2 11 L19 3" stroke="#C93C0A" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+      <span class="d" style="font-size:25px;letter-spacing:-.03em">contrail</span>
+    </a>
+    <nav aria-label="Main" style="display:flex;gap:28px;flex-wrap:wrap;font-size:15px;font-weight:500">
+      <a href="#platform">Platform</a><a href="#track">Tracking</a><a href="#who">Who it is for</a><a href="#formats">Integrations</a>
+    </nav>
+    <div style="display:flex;gap:20px;align-items:center;font-size:15px;font-weight:500">
+      <a class="lgn" href="#">Log in</a>
+      <a class="btn" href="#demo" style="background:var(--ink);color:#fff;padding:12px 18px">Book a demo</a>
+    </div>
+  </div>
+</header>
+
+<section id="film" aria-label="One shipment, loaded, flown and tracked">
+  <div id="film-track" class="ftrack">
+    <div id="film-stage" class="fstage">
+      <canvas id="film-cv" aria-hidden="true" style="position:absolute;top:0;left:0;width:100%;height:100%;display:block"></canvas>
+
+      <div id="film-p0" class="fp">
+        <div class="fi">
+          <p class="k" style="margin:0">For air freight forwarders, GSAs and cargo sales desks</p>
+          <h1 class="fh">Beat the <span style="color:var(--signal)">cut-off.</span></h1>
+          <p style="margin:0;font-size:18px;line-height:1.5;color:var(--ink2)">Contrail reads your rate requests, builds the quotes, books the uplift and chases every milestone. Your team handles the exceptions instead of the inbox.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <a class="btn" href="#demo" style="background:var(--signal);color:#fff">Book a demo</a>
+            <a class="btn" href="#run" style="border:1px solid var(--ink);background:var(--paper)">See a booking run</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="film-p1" class="fp" style="visibility:hidden">
+        <div class="fi">
+          <p class="k" style="margin:0;color:var(--signal-d)">Quote to booking</p>
+          <h2 class="fh">Space confirmed.</h2>
+          <p style="margin:0;font-size:18px;line-height:1.5;color:var(--ink2)">The quote becomes a booking the moment it is accepted. Contrail matches the carrier's confirmation to the shipment and keeps watching for offloads.</p>
+          <p class="m" style="margin:0;font-size:13px;color:var(--mute)">3 ULDs · 4,120 kg · FRA main deck</p>
+        </div>
+      </div>
+
+      <div id="film-p2" class="fp" style="visibility:hidden">
+        <div class="fi">
+          <p class="k" style="margin:0;color:var(--signal-d)">Documents and screening</p>
+          <h2 class="fh">Wheels up on time.</h2>
+          <p style="margin:0;font-size:18px;line-height:1.5;color:var(--ink2)">AWB, house bills, known consignor and DG checks are cleared ahead of acceptance, so the freight flies on the flight in the quote.</p>
+          <p class="m" style="margin:0;font-size:13px;color:var(--mute)">DEP FRA 22:40 · on schedule</p>
+        </div>
+      </div>
+
+      <div id="film-p3" class="fp" style="visibility:hidden">
+        <div class="fi">
+          <p class="k" style="margin:0;color:var(--signal-l)">Tracking</p>
+          <h2 class="fh" style="color:#fff">Tracked to the door.</h2>
+          <p style="margin:0;font-size:18px;line-height:1.5;color:var(--soft)">Every status message lands on one timeline per airway bill. Customers hear about a delay before they have to ask.</p>
+          <p class="m" style="margin:0;font-size:13px;color:var(--dim)">FRA to HKG · ETA 16:55 +1 · sample shipment</p>
+        </div>
+      </div>
+
+      <div id="film-ui" class="fbar" aria-hidden="true" style="color:#475862">
+        <span class="m" style="font-size:13px;min-width:56px"><span id="film-n0">01</span><span id="film-n1" style="display:none">02</span><span id="film-n2" style="display:none">03</span><span id="film-n3" style="display:none">04</span> / 04</span>
+        <div style="display:flex;gap:6px">
+          <div id="film-bt0" style="width:40px;height:3px;background:rgba(10,26,38,.16);overflow:hidden"><div id="film-bf0" style="height:100%;background:#C93C0A;transform-origin:left;transform:scaleX(0)"></div></div>
+          <div id="film-bt1" style="width:40px;height:3px;background:rgba(10,26,38,.16);overflow:hidden"><div id="film-bf1" style="height:100%;background:#C93C0A;transform-origin:left;transform:scaleX(0)"></div></div>
+          <div id="film-bt2" style="width:40px;height:3px;background:rgba(10,26,38,.16);overflow:hidden"><div id="film-bf2" style="height:100%;background:#C93C0A;transform-origin:left;transform:scaleX(0)"></div></div>
+          <div id="film-bt3" style="width:40px;height:3px;background:rgba(10,26,38,.16);overflow:hidden"><div id="film-bf3" style="height:100%;background:#C93C0A;transform-origin:left;transform:scaleX(0)"></div></div>
+        </div>
+        <span id="film-hint" class="k" style="color:inherit">Scroll</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="background:var(--ink);color:#fff;overflow:hidden;display:flex;align-items:stretch" aria-label="Sample cut-off board">
+  <div class="k" style="flex:0 0 auto;display:flex;align-items:center;padding:0 24px;background:var(--signal);color:#fff;position:relative;z-index:1">Cut-off board</div>
+  <div style="flex:1;min-width:0;overflow:hidden;padding:18px 0">
+    <div style="display:flex;width:max-content;animation:tick 55s linear infinite">
+              <span class="m" style="font-size:14px;letter-spacing:.04em;white-space:nowrap;padding:0 28px;border-right:1px solid rgba(255,255,255,.18)">FRA <span style="color:var(--signal-l)">to</span> JFK <span style="color:var(--dim)">cut-off 14:35</span></span>
+      
+        <span class="m" style="font-size:14px;letter-spacing:.04em;white-space:nowrap;padding:0 28px;border-right:1px solid rgba(255,255,255,.18)">HKG <span style="color:var(--signal-l)">to</span> LHR <span style="color:var(--dim)">cut-off 21:10</span></span>
+      
+        <span class="m" style="font-size:14px;letter-spacing:.04em;white-space:nowrap;padding:0 28px;border-right:1px solid rgba(255,255,255,.18)">DXB <span style="color:var(--signal-l)">to</span> ORD <span style="color:var(--dim)">cut-off 03:45</span></span>
+      
+        <span class="m" style="font-size:14px;letter-spacing:.04em;white-space:nowrap;padding:0 28px;border-right:1px solid rgba(255,255,255,.18)">AMS <span style="color:var(--signal-l)">to</span> SIN <span style="color:var(--dim)">cut-off 18:20</span></span>
+      
+        <span class="m" style="font-size:14px;letter-spacing:.04em;white-space:nowrap;padding:0 28px;border-right:1px solid rgba(255,255,255,.18)">CDG <span style="color:var(--signal-l)">to</span> GRU <span style="color:var(--dim)">cut-off 16:05</span></span>
+      
+        <span class="m" style="font-size:14px;letter-spacing:.04em;white-space:nowrap;padding:0 28px;border-right:1px solid rgba(255,255,255,.18)">ICN <span style="color:var(--signal-l)">to</span> LAX <span style="color:var(--dim)">cut-off 09:30</span></span>
+      
+        <span class="m" style="font-size:14px;letter-spacing:.04em;white-space:nowrap;padding:0 28px;border-right:1px solid rgba(255,255,255,.18)">LEJ <span style="color:var(--signal-l)">to</span> ATL <span style="color:var(--dim)">cut-off 12:15</span></span>
+      
+        <span class="m" style="font-size:14px;letter-spacing:.04em;white-space:nowrap;padding:0 28px;border-right:1px solid rgba(255,255,255,.18)">IST <span style="color:var(--signal-l)">to</span> NBO <span style="color:var(--dim)">cut-off 22:40</span></span>
+      
+        <span class="m" style="font-size:14px;letter-spacing:.04em;white-space:nowrap;padding:0 28px;border-right:1px solid rgba(255,255,255,.18)">FRA <span style="color:var(--signal-l)">to</span> JFK <span style="color:var(--dim)">cut-off 14:35</span></span>
+      
+        <span class="m" style="font-size:14px;letter-spacing:.04em;white-space:nowrap;padding:0 28px;border-right:1px solid rgba(255,255,255,.18)">HKG <span style="color:var(--signal-l)">to</span> LHR <span style="color:var(--dim)">cut-off 21:10</span></span>
+      
+        <span class="m" style="font-size:14px;letter-spacing:.04em;white-space:nowrap;padding:0 28px;border-right:1px solid rgba(255,255,255,.18)">DXB <span style="color:var(--signal-l)">to</span> ORD <span style="color:var(--dim)">cut-off 03:45</span></span>
+      
+        <span class="m" style="font-size:14px;letter-spacing:.04em;white-space:nowrap;padding:0 28px;border-right:1px solid rgba(255,255,255,.18)">AMS <span style="color:var(--signal-l)">to</span> SIN <span style="color:var(--dim)">cut-off 18:20</span></span>
+      
+        <span class="m" style="font-size:14px;letter-spacing:.04em;white-space:nowrap;padding:0 28px;border-right:1px solid rgba(255,255,255,.18)">CDG <span style="color:var(--signal-l)">to</span> GRU <span style="color:var(--dim)">cut-off 16:05</span></span>
+      
+        <span class="m" style="font-size:14px;letter-spacing:.04em;white-space:nowrap;padding:0 28px;border-right:1px solid rgba(255,255,255,.18)">ICN <span style="color:var(--signal-l)">to</span> LAX <span style="color:var(--dim)">cut-off 09:30</span></span>
+      
+        <span class="m" style="font-size:14px;letter-spacing:.04em;white-space:nowrap;padding:0 28px;border-right:1px solid rgba(255,255,255,.18)">LEJ <span style="color:var(--signal-l)">to</span> ATL <span style="color:var(--dim)">cut-off 12:15</span></span>
+      
+        <span class="m" style="font-size:14px;letter-spacing:.04em;white-space:nowrap;padding:0 28px;border-right:1px solid rgba(255,255,255,.18)">IST <span style="color:var(--signal-l)">to</span> NBO <span style="color:var(--dim)">cut-off 22:40</span></span>
+      
+    </div>
+  </div>
+</div>
+
+<section id="run" style="padding-top:var(--s8)">
+  <div class="w">
+    <p class="k rv" style="margin:0 0 var(--s2)">Sample booking run</p>
+    <h2 class="d l rv" style="max-width:860px">One email in. A checked quote out.</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:20px;margin-top:var(--s7);align-items:stretch">
+      <div class="card rvs" style="flex:1 1 340px;min-width:0;border-top-width:1px;display:flex;flex-direction:column;gap:var(--s2);padding:var(--s3)">
+        <span class="k">Arrives in the shared inbox</span>
+        <div class="m" style="font-size:13px;line-height:1.7;color:var(--mute);border-bottom:1px solid #E1E6E9;padding-bottom:14px">From: marta@northbay-fabrication.example<br>Subject: Space + rate FRA-JFK, Thursday</div>
+        <p style="margin:0;font-size:16px">Hi, we need space for 6 pallets Frankfurt to New York, ready Thursday 11:00. Each pallet is 120 x 100 x 110 cm. Total gross is 1180 kg. General cargo, no DG. If possible the consignee needs it by Friday midday. What can you do?</p>
+        <p style="margin:0;font-size:16px">Thanks, Marta</p>
+      </div>
+
+      <div class="rvs" style="flex:1.7 1 520px;min-width:0;background:#fff;border:1px solid var(--ink);display:flex;flex-direction:column;box-shadow:0 30px 50px -30px rgba(10,26,38,.45)">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:14px 24px;background:var(--ink);color:#fff">
+          <span class="k" style="color:#fff">Draft quote Q-20417</span>
+          <span class="k" style="color:var(--soft)"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--signal-l);margin-right:8px;animation:blink 1.6s infinite"></span>Waiting for review</span>
+        </div>
+        <div class="rv" style="--i:1;display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)">
+          <div style="flex:1 1 120px;padding:16px 24px;border-right:1px solid var(--line)"><div class="k" style="font-size:11px">Departure</div><div class="d" style="font-size:34px;margin-top:6px">FRA</div></div>
+          <div style="flex:1 1 120px;padding:16px 24px;border-right:1px solid var(--line)"><div class="k" style="font-size:11px">Destination</div><div class="d" style="font-size:34px;margin-top:6px">JFK</div></div>
+          <div style="flex:1 1 120px;padding:16px 24px;border-right:1px solid var(--line)"><div class="k" style="font-size:11px">Pieces</div><div class="d" style="font-size:34px;margin-top:6px">6</div></div>
+          <div style="flex:1.4 1 160px;padding:16px 24px"><div class="k" style="font-size:11px">Chargeable weight</div><div class="d" style="font-size:34px;margin-top:6px;color:var(--signal)">1,320 kg</div></div>
+        </div>
+        <div class="m rv" style="--i:2;font-size:13px;line-height:1.6;padding:16px 24px;background:#F6F8F9;border-bottom:1px solid var(--line)">7,920,000 cm³ ÷ 6,000 = 1,320 kg volumetric. Gross is 1,180 kg, so the shipment bills at 1,320 kg.</div>
+        <div class="rv" style="--i:3;padding:8px 24px;display:flex;flex-direction:column">
+          <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 24px;padding:16px 0;border-bottom:1px solid #E1E6E9">
+            <div style="flex:1 1 150px"><strong>A · Direct</strong><div class="m" style="font-size:13px;color:var(--mute)">Arrives JFK Thu 20:31</div></div>
+            <div class="m" style="flex:1 1 150px;font-size:13px">Dep Thu 17:35<br>Cut-off Thu 14:35</div>
+            <div class="d" style="flex:0 0 auto;font-size:22px;letter-spacing:-.01em">EUR 4,681.40</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 24px;padding:16px 0">
+            <div style="flex:1 1 150px"><strong>B · Via ORD</strong><div class="m" style="font-size:13px;color:var(--mute)">Arrives JFK Fri 19:05</div><div style="font-size:13px;color:var(--signal-d);font-weight:600;margin-top:2px">Misses the Friday 12:00 delivery</div></div>
+            <div class="m" style="flex:1 1 150px;font-size:13px">Dep Fri 09:20<br>Cut-off Fri 06:20</div>
+            <div class="d" style="flex:0 0 auto;font-size:22px;letter-spacing:-.01em">EUR 4,087.40</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:16px 24px;border-top:1px solid var(--line);margin-top:auto">
+          <span style="font-size:13px;color:var(--mute)">Sample rates and flights, for illustration.</span>
+          <a class="btn" href="#platform" style="background:var(--ink);color:#fff;font-size:15px;padding:12px 18px">Review and send</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="w sec">
+  <p class="d" style="font-size:clamp(28px,4.6vw,62px);line-height:1.1;font-weight:700;letter-spacing:-.02em;max-width:1080px">
+    <span class="wd">Air</span>
+<span class="wd">freight</span>
+<span class="wd">runs</span>
+<span class="wd">on</span>
+<span class="wd">cut-offs.</span>
+<span class="wd">Miss</span>
+<span class="wd">one</span>
+<span class="wd">and</span>
+<span class="wd">the</span>
+<span class="wd">shipment</span>
+<span class="wd">waits</span>
+<span class="wd">a</span>
+<span class="wd">day.</span>
+<span class="wd">Contrail</span>
+<span class="wd">has</span>
+<span class="wd">the</span>
+<span class="wd">quote,</span>
+<span class="wd">the</span>
+<span class="wd">paperwork</span>
+<span class="wd">and</span>
+<span class="wd">the</span>
+<span class="wd">booking</span>
+<span class="wd">ready</span>
+<span class="wd">before</span>
+<span class="wd">the</span>
+<span class="wd">clock</span>
+<span class="wd">runs</span>
+<span class="wd">out.</span>
+  </p>
+</section>
+
+<section class="w" style="padding-bottom:var(--s8)">
+  <h2 class="d l rv" style="max-width:880px">Your best people are retyping airway bills.</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:20px;margin-top:var(--s6)">
+    <div class="card rv" style="--i:0;flex:1 1 440px">
+      <span class="k" style="color:var(--signal-d)">Quote desk</span>
+      <h3 style="margin:10px 0;font-size:22px;font-weight:600;line-height:1.25">Rate requests arrive as prose</h3>
+      <p style="margin:0 0 var(--s2);max-width:520px;color:var(--ink2)">Dimensions in centimetres, inches or "about a pallet". Weights that are gross, net or missing. Someone turns each email into a chargeable weight before a rate can even be looked up.</p>
+      <div class="m" style="font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding-top:var(--s2)">"6 plts approx 120x100x110, maybe 1.2t"</div>
+    </div>
+    <div class="card rv" style="--i:1;flex:1 1 440px">
+      <span class="k" style="color:var(--signal-d)">Documents</span>
+      <h3 style="margin:10px 0;font-size:22px;font-weight:600;line-height:1.25">One shipment, four keyings</h3>
+      <p style="margin:0 0 var(--s2);max-width:520px;color:var(--ink2)">The same details get typed into your TMS, the airline portal, the customs system and the customer's confirmation. Each copy is a chance for a wrong piece count.</p>
+      <div class="m" style="font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding-top:var(--s2)">TMS · airline portal · customs · customer</div>
+    </div>
+    <div class="card rv" style="--i:2;flex:1 1 440px">
+      <span class="k" style="color:var(--signal-d)">Tracking</span>
+      <h3 style="margin:10px 0;font-size:22px;font-weight:600;line-height:1.25">Status lives in inboxes</h3>
+      <p style="margin:0 0 var(--s2);max-width:520px;color:var(--ink2)">Milestones come as airline emails and portal screens. Customers phone to ask where the freight is because nobody can see it on one screen.</p>
+      <div class="m" style="font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding-top:var(--s2)">"Any update on the Frankfurt shipment?"</div>
+    </div>
+    <div class="card rv" style="--i:3;flex:1 1 440px">
+      <span class="k" style="color:var(--signal-d)">Compliance</span>
+      <h3 style="margin:10px 0;font-size:22px;font-weight:600;line-height:1.25">Cut-off rules sit in people's heads</h3>
+      <p style="margin:0 0 var(--s2);max-width:520px;color:var(--ink2)">Which carrier accepts DG, which warehouse closes early on Fridays, which shipper has lapsed as a known consignor. It works until that person is on leave.</p>
+      <div class="m" style="font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding-top:var(--s2)">"Ask whoever did this last time"</div>
+    </div>
+  </div>
+</section>
+
+<section id="platform" style="background:var(--paper2)">
+  <div class="w" style="padding-top:var(--s8);padding-bottom:var(--s6);display:flex;flex-wrap:wrap;gap:24px 64px;justify-content:space-between;align-items:flex-end">
+    <h2 class="d l rv" style="flex:1 1 520px">Six jobs along the airway bill.</h2>
+    <p class="rv" style="--i:1;flex:0 1 400px;margin:0;color:var(--ink2)">One shipment, from the first rate request to the carrier invoice. Keep scrolling and it moves through each stage.</p>
+  </div>
+
+  <div class="track" style="--n:6;--step:540px">
+    <div class="stage">
+      <div class="w">
+        <nav class="rail" aria-hidden="true">
+          <div class="rbar"></div>
+          <div class="ri f s0" style="--a:0%"><span class="m">01</span> Quote</div>
+          <div class="ri" style="--a:16.6667%"><span class="m">02</span> Book</div>
+          <div class="ri" style="--a:33.3333%"><span class="m">03</span> Document</div>
+          <div class="ri" style="--a:50%"><span class="m">04</span> Screen</div>
+          <div class="ri" style="--a:66.6667%"><span class="m">05</span> Track</div>
+          <div class="ri z" style="--a:83.3333%"><span class="m">06</span> Settle</div>
+        </nav>
+        <div class="scenes">
+
+          <article class="scene f" style="--a:0%">
+            <div class="cp">
+              <span class="k">Stage 1 of 6 · Quote</span>
+              <h3 class="d t3">Rate requests in, priced options out.</h3>
+              <p style="margin:0;color:var(--ink2)">Contrail reads the email, pulls out pieces, dimensions, weight and commodity, works out the chargeable weight, then prices every flight that can take it.</p>
+              <ul class="pts"><li>Handles centimetres and inches, per-piece or total weights</li><li>Applies 6,000 cm³ per kg, or your own volumetric factor</li><li>Checks routing against embargoes and carrier acceptance rules</li></ul>
+              <div class="smp">IN    6 x 120x100x110 cm, 1180 kg, FRA-JFK, GEN
+CALC  7.92 m3 / 6000 = 1320 kg vol > 1180 kg gross
+OUT   CW 1,320 kg | 2 options | lowest EUR 4,087.40</div>
+            </div>
+            <div class="viz"><div class="vc">
+              <div style="display:flex;flex-direction:column;gap:12px;width:150px">
+                <div class="sx" style="--s:.16;--e:.3;height:8px;background:rgba(255,255,255,.75);transform-origin:left"></div>
+                <div class="sx" style="--s:.2;--e:.34;height:8px;width:84%;background:rgba(255,255,255,.75);transform-origin:left"></div>
+                <div class="sx" style="--s:.24;--e:.38;height:8px;width:94%;background:rgba(255,255,255,.75);transform-origin:left"></div>
+                <div class="sx" style="--s:.28;--e:.42;height:8px;width:58%;background:rgba(255,255,255,.75);transform-origin:left"></div>
+              </div>
+              <span class="m sp" style="--s:.4;--e:.46;color:var(--signal-l);font-size:28px">→</span>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <span class="chip sp" style="--s:.46;--e:.54">6 pcs · 1,180 kg gross</span>
+                <span class="chip sp" style="--s:.56;--e:.64">CW 1,320 kg</span>
+                <span class="chip hot sp" style="--s:.68;--e:.78">EUR 4,087.40</span>
+              </div>
+            </div></div>
+          </article>
+
+          <article class="scene" style="--a:16.6667%">
+            <div class="cp">
+              <span class="k">Stage 2 of 6 · Book</span>
+              <h3 class="d t3">Space confirmed, not just requested.</h3>
+              <p style="margin:0;color:var(--ink2)">Contrail sends the booking to the carrier by portal, email or Cargo-XML, matches the confirmation back to the shipment and keeps watching for offloads.</p>
+              <ul class="pts"><li>Flags a confirmation that differs from the quote on weight, flight or rate</li><li>Proposes a re-book when a flight is cancelled or offloaded</li><li>Keeps cut-off times visible per warehouse, per carrier</li></ul>
+              <div class="smp">BOOK  Carrier A  FRA-JFK  Thu 17:35
+CONF  space confirmed, 1,320 kg, 6 pcs
+DIFF  none against quote Q-20417</div>
+            </div>
+            <div class="viz">
+              <span class="k sp" style="position:absolute;left:20px;top:18px;color:var(--signal-l);--s:.72;--e:.82">Space confirmed</span>
+              <div style="position:absolute;right:20px;bottom:44px;width:120px;height:96px;border:2px dashed rgba(255,255,255,.55);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 0 10px"><span class="k" style="color:#fff;font-size:11px">Hold 3</span><div style="display:flex;gap:6px"><div class="slot sp" style="--s:.4;--e:.46"></div><div class="slot sp" style="--s:.52;--e:.58"></div><div class="slot sp" style="--s:.64;--e:.7"></div></div></div>
+              <div style="position:absolute;left:0;right:0;bottom:44px;height:12px;background:repeating-linear-gradient(90deg,#3A5163 0 16px,#1F3445 16px 32px);animation:belt .8s linear infinite"></div>
+              <div style="position:absolute;left:0;right:0;bottom:56px;height:0">
+                <div class="pal sl" style="--k:0;--s:.16;--e:.48"></div>
+                <div class="pal sl" style="--k:1;--s:.28;--e:.6"></div>
+                <div class="pal sl" style="--k:2;--s:.4;--e:.72"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="scene" style="--a:33.3333%">
+            <div class="cp">
+              <span class="k">Stage 3 of 6 · Document</span>
+              <h3 class="d t3">AWB, house bills and shipper documents, filled once.</h3>
+              <p style="margin:0;color:var(--ink2)">Details captured at quote stage flow into the airway bill and house bill. Missing paperwork gets chased before it blocks acceptance.</p>
+              <ul class="pts"><li>Builds FWB and FHL messages, plus Cargo-XML where the carrier takes it</li><li>Chases shippers for invoices, packing lists and declarations</li><li>Checks the AWB against the booking before it is lodged</li></ul>
+              <div class="smp">AWB   000-4821 5506   FRA &gt; JFK
+PCS   6   GROSS 1,180.0 K   CW 1,320.0 K
+DOCS  invoice OK   packing list OK   shipper declaration MISSING</div>
+            </div>
+            <div class="viz"><div class="vc">
+              <div style="position:relative;width:min(340px,92%);background:#fff;color:var(--ink);padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+                <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="k">Air waybill</span><span class="m" style="font-size:13px">000-4821 5506</span></div>
+                <div style="display:flex;align-items:center;gap:12px"><span class="k" style="width:84px;font-size:10px">Shipper</span><div class="sx" style="--s:.16;--e:.3;flex:1;height:10px;background:var(--ink);transform-origin:left"></div></div>
+                <div style="display:flex;align-items:center;gap:12px"><span class="k" style="width:84px;font-size:10px">Consignee</span><div class="sx" style="--s:.26;--e:.4;flex:1;height:10px;background:var(--ink);transform-origin:left"></div></div>
+                <div style="display:flex;align-items:center;gap:12px"><span class="k" style="width:84px;font-size:10px">Pcs / weight</span><div class="sx" style="--s:.36;--e:.5;width:46%;height:10px;background:var(--ink);transform-origin:left"></div></div>
+                <div style="display:flex;align-items:center;gap:12px"><span class="k" style="width:84px;font-size:10px">Documents</span><div class="sx" style="--s:.46;--e:.6;width:70%;height:10px;background:var(--ink);transform-origin:left"></div></div>
+                <span class="k sp" style="--s:.7;--e:.78;position:absolute;right:-12px;bottom:-12px;background:var(--signal);color:#fff;padding:6px 12px">Filed</span>
+              </div>
+            </div></div>
+          </article>
+
+          <article class="scene" style="--a:50%">
+            <div class="cp">
+              <span class="k">Stage 4 of 6 · Screen</span>
+              <h3 class="d t3">Compliance checked before the cargo reaches the airport.</h3>
+              <p style="margin:0;color:var(--ink2)">Known consignor status, dangerous goods declarations, embargoes and denied-party lists are checked at booking, not at the acceptance counter.</p>
+              <ul class="pts"><li>Matches commodity and UN numbers against carrier DG acceptance</li><li>Screens shipper and consignee against sanctions lists</li><li>Holds the booking and asks a person when something needs judgement</li></ul>
+              <div class="smp">SEC   SPX   known consignor valid to 31 Mar 2027
+DG    none declared, description matches GEN
+LIST  shipper, consignee: no match</div>
+            </div>
+            <div class="viz"><div class="vc" style="gap:48px">
+              <div style="position:relative;width:130px;height:100px;border:2px solid #fff;overflow:hidden;background:rgba(255,255,255,.06)">
+                <div class="sy" style="--s:.16;--e:.6;position:absolute;left:0;right:0;top:40%;height:3px;background:var(--signal-l);box-shadow:0 0 14px var(--signal-l)"></div>
+              </div>
+              <div class="m" style="display:flex;flex-direction:column;gap:10px;font-size:14px">
+                <div class="sp" style="--s:.34;--e:.4;display:flex;gap:12px;align-items:center"><span style="background:var(--signal-l);color:var(--ink);padding:1px 7px;font-weight:500">OK</span>Known consignor</div>
+                <div class="sp" style="--s:.44;--e:.5;display:flex;gap:12px;align-items:center"><span style="background:var(--signal-l);color:var(--ink);padding:1px 7px;font-weight:500">OK</span>No DG declared</div>
+                <div class="sp" style="--s:.54;--e:.6;display:flex;gap:12px;align-items:center"><span style="background:var(--signal-l);color:var(--ink);padding:1px 7px;font-weight:500">OK</span>Sanctions lists</div>
+              </div>
+            </div></div>
+          </article>
+
+          <article class="scene" style="--a:66.6667%">
+            <div class="cp">
+              <span class="k">Stage 5 of 6 · Track</span>
+              <h3 class="d t3">Milestones in one place, customers told first.</h3>
+              <p style="margin:0;color:var(--ink2)">Status messages, portals and emails are merged into one timeline. Contrail compares each milestone with your delivery commitment and only raises the ones that matter.</p>
+              <ul class="pts"><li>Reads RCS, MAN, DEP, ARR, RCF, NFD and DLV from any source</li><li>Warns when an ETA slips past the promised delivery</li><li>Sends customers updates in your wording, from your address</li></ul>
+              <div class="smp">DEP   Thu 17:48   13 min after schedule
+ETA   JFK Thu 20:31
+COMMIT Fri 12:00   holds   no alert sent</div>
+            </div>
+            <div class="viz">
+              <div style="position:absolute;left:32px;right:32px;top:50%;height:60px;margin-top:-30px">
+                <div style="position:absolute;left:0;right:0;top:29px;border-top:2px dashed rgba(255,255,255,.3)"></div>
+                <div class="sw" style="--s:.16;--e:.84;position:absolute;left:0;top:0;height:60px;width:62%;overflow:hidden">
+                  <div style="position:absolute;left:0;right:0;top:22px;height:4px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.95))"></div>
+                  <div style="position:absolute;left:0;right:0;top:34px;height:4px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55))"></div>
+                </div>
+                <div class="sm" style="--s:.16;--e:.84;position:absolute;left:62%;top:10px;width:40px;height:40px;margin-left:-20px"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(90deg)"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="#FF8A57"/></svg></div>
+                <span class="d" style="position:absolute;left:0;top:-52px;font-size:22px">FRA</span>
+                <span class="d" style="position:absolute;right:0;top:-52px;font-size:22px">JFK</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="scene z" style="--a:83.3333%">
+            <div class="cp">
+              <span class="k">Stage 6 of 6 · Settle</span>
+              <h3 class="d t3">Carrier invoices checked, customer invoices issued.</h3>
+              <p style="margin:0;color:var(--ink2)">Carrier billing is compared with the agreed rate and the chargeable weight. Proof of delivery is attached before the customer invoice goes out.</p>
+              <ul class="pts"><li>Flags weight and rate differences with the evidence for each</li><li>Attaches proof of delivery to the invoice</li><li>Lists open disputes by carrier and by age</li></ul>
+              <div class="smp">CARRIER INV   1,320 kg @ 2.85 = 3,762.00
+EXPECTED      1,320 kg @ 2.85 = 3,762.00
+DIFF          0.00   POD attached</div>
+            </div>
+            <div class="viz"><div class="vc" style="gap:20px">
+              <div class="m sp" style="--s:.16;--e:.28;border:1px solid rgba(255,255,255,.4);padding:14px 18px;font-size:13px;line-height:1.7"><span class="k" style="color:var(--dim);font-size:10px">Carrier invoice</span><br>1,320 kg @ 2.85<br>3,762.00</div>
+              <div class="d sp" style="--s:.4;--e:.5;width:44px;height:44px;border-radius:50%;background:var(--signal-l);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:24px;letter-spacing:0">=</div>
+              <div class="m sp" style="--s:.28;--e:.4;border:1px solid rgba(255,255,255,.4);padding:14px 18px;font-size:13px;line-height:1.7"><span class="k" style="color:var(--dim);font-size:10px">Expected</span><br>1,320 kg @ 2.85<br>3,762.00</div>
+              <span class="m sp" style="--s:.6;--e:.7;padding:6px 12px;background:#fff;color:var(--ink);font-size:13px;font-weight:500">POD attached</span>
+            </div></div>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="track" style="background:var(--ink);color:#fff">
+  <div class="track" style="--n:4;--step:550px">
+    <div class="stage">
+      <div class="w fl" style="--a:0%;--w:100%">
+        <div style="display:flex;flex-wrap:wrap;gap:20px 64px;justify-content:space-between;align-items:flex-end">
+          <div style="flex:1 1 520px">
+            <p class="k rv" style="margin:0 0 var(--s2);color:var(--dim)">Tracking</p>
+            <h2 class="d rv" style="font-size:clamp(34px,4.6vw,64px)">Where is it? One line.</h2>
+          </div>
+          <p class="rv" style="--i:1;flex:0 1 400px;margin:0;color:var(--soft)">Contrail reads airline status messages, portals and emails and keeps a single timeline per airway bill. Customers hear when something changes, not when someone finds the time.</p>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:20px">
+          <span class="d" style="font-size:clamp(26px,3.6vw,44px)">FRA</span>
+          <div style="position:relative;flex:1;min-width:0;height:80px">
+            <div style="position:absolute;left:0;right:0;top:39px;border-top:2px dashed rgba(255,255,255,.3)"></div>
+            <div class="sw" style="--s:.06;--e:.86;position:absolute;left:0;top:0;height:80px;width:100%;overflow:hidden">
+              <div style="position:absolute;left:0;right:0;top:29px;height:4px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.95))"></div>
+              <div style="position:absolute;left:0;right:0;top:47px;height:4px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55))"></div>
+            </div>
+            <div class="sm" style="--s:.06;--e:.86;position:absolute;left:100%;top:20px;width:40px;height:40px;margin-left:-20px"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(90deg)"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="#FF8A57"/></svg></div>
+          </div>
+          <span class="d" style="font-size:clamp(26px,3.6vw,44px)">JFK</span>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:24px 16px">
+                      <div class="sp" style="flex:1 1 130px;min-width:0;--s:0.12;--e:0.19;">
+              <div style="height:18px;border-top:2px solid #fff;position:relative"><div style="position:absolute;left:0;top:-8px;width:14px;height:14px;border-radius:50%;background:#fff"></div></div>
+              <div class="m" style="margin-top:14px;font-size:19px;font-weight:500">RCS</div>
+              <div style="font-size:14px;color:var(--soft)">Received from shipper</div>
+              <div class="m" style="font-size:13px;margin-top:4px;color:var(--signal-l)">Thu 11:42</div>
+            </div>
+          
+            <div class="sp" style="flex:1 1 130px;min-width:0;--s:0.24;--e:0.31;">
+              <div style="height:18px;border-top:2px solid #fff;position:relative"><div style="position:absolute;left:0;top:-8px;width:14px;height:14px;border-radius:50%;background:#fff"></div></div>
+              <div class="m" style="margin-top:14px;font-size:19px;font-weight:500">MAN</div>
+              <div style="font-size:14px;color:var(--soft)">Manifested</div>
+              <div class="m" style="font-size:13px;margin-top:4px;color:var(--signal-l)">Thu 15:10</div>
+            </div>
+          
+            <div class="sp" style="flex:1 1 130px;min-width:0;--s:0.34;--e:0.41;">
+              <div style="height:18px;border-top:2px solid #fff;position:relative"><div style="position:absolute;left:0;top:-8px;width:14px;height:14px;border-radius:50%;background:#fff"></div></div>
+              <div class="m" style="margin-top:14px;font-size:19px;font-weight:500">DEP</div>
+              <div style="font-size:14px;color:var(--soft)">Departed FRA</div>
+              <div class="m" style="font-size:13px;margin-top:4px;color:var(--signal-l)">Thu 17:48 · +13 min</div>
+            </div>
+          
+            <div class="sp" style="flex:1 1 130px;min-width:0;--s:0.52;--e:0.59;">
+              <div style="height:18px;border-top:2px solid #fff;position:relative"><div style="position:absolute;left:0;top:-8px;width:14px;height:14px;border-radius:50%;background:#fff"></div></div>
+              <div class="m" style="margin-top:14px;font-size:19px;font-weight:500">ARR</div>
+              <div style="font-size:14px;color:var(--soft)">Arrived JFK</div>
+              <div class="m" style="font-size:13px;margin-top:4px;color:var(--signal-l)">Thu 20:31</div>
+            </div>
+          
+            <div class="sp" style="flex:1 1 130px;min-width:0;--s:0.64;--e:0.71;">
+              <div style="height:18px;border-top:2px solid #fff;position:relative"><div style="position:absolute;left:0;top:-8px;width:14px;height:14px;border-radius:50%;background:#fff"></div></div>
+              <div class="m" style="margin-top:14px;font-size:19px;font-weight:500">RCF</div>
+              <div style="font-size:14px;color:var(--soft)">Received from flight</div>
+              <div class="m" style="font-size:13px;margin-top:4px;color:var(--signal-l)">Thu 21:46</div>
+            </div>
+          
+            <div class="sp" style="flex:1 1 130px;min-width:0;--s:0.74;--e:0.81;">
+              <div style="height:18px;border-top:2px solid #fff;position:relative"><div style="position:absolute;left:0;top:-8px;width:14px;height:14px;border-radius:50%;background:#fff"></div></div>
+              <div class="m" style="margin-top:14px;font-size:19px;font-weight:500">NFD</div>
+              <div style="font-size:14px;color:var(--soft)">Consignee notified</div>
+              <div class="m" style="font-size:13px;margin-top:4px;color:var(--signal-l)">Thu 22:05</div>
+            </div>
+          
+            <div class="sp" style="flex:1 1 130px;min-width:0;--s:0.86;--e:0.93;">
+              <div style="height:18px;border-top:2px solid #fff;position:relative"><div style="position:absolute;left:0;top:-8px;width:14px;height:14px;border-radius:50%;background:#fff"></div></div>
+              <div class="m" style="margin-top:14px;font-size:19px;font-weight:500">DLV</div>
+              <div style="font-size:14px;color:var(--soft)">Delivered</div>
+              <div class="m" style="font-size:13px;margin-top:4px;color:var(--signal-l)">Fri 09:12</div>
+            </div>
+          
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:16px">
+          <div class="sp" style="--s:.36;--e:.44;flex:1 1 360px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.04);padding:var(--s3);display:flex;flex-direction:column;gap:8px">
+            <span class="k" style="color:var(--signal-l)">Exception check at DEP</span>
+            <p style="margin:0;font-size:15px;color:#E8EEF1">Departure logged 13 minutes late (17:48 against 17:35). ETA at JFK is 20:31, still inside the Friday 12:00 commitment. No customer alert sent.</p>
+          </div>
+          <div class="sp" style="--s:.88;--e:.96;flex:1 1 360px;border:1px solid var(--signal-l);background:rgba(255,138,87,.08);padding:var(--s3);display:flex;flex-direction:column;gap:8px">
+            <span class="k" style="color:var(--signal-l)">Delivered inside commitment</span>
+            <p style="margin:0;font-size:15px;color:#E8EEF1">Delivered Friday 09:12, ahead of 12:00. Proof of delivery attached to the invoice.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="who" class="w sec">
+  <h2 class="d l rv" style="max-width:860px">Built for the desk, not the dashboard.</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:20px;margin-top:var(--s6)">
+    <div class="card rv" style="--i:0;flex:1 1 440px;border-top-color:var(--signal);display:flex;flex-direction:column;gap:var(--s2)">
+      <h3 class="d t3">Freight forwarders</h3>
+      <p style="margin:0;max-width:540px;color:var(--ink2)">Export desks answer rate requests and book uplift. Import desks chase pre-alerts and notify consignees. Contrail takes the first pass at both and hands your people a checked draft.</p>
+      <a href="#demo" style="font-weight:600;color:var(--signal-d)">Automate your quotes</a>
+    </div>
+    <div class="card rv" style="--i:1;flex:1 1 440px;border-top-color:var(--signal);display:flex;flex-direction:column;gap:var(--s2)">
+      <h3 class="d t3">GSAs and cargo sales agents</h3>
+      <p style="margin:0;max-width:540px;color:var(--ink2)">Booking requests come from dozens of forwarders over email, portal and phone. Contrail checks each against allotment and acceptance rules, then confirms or counters.</p>
+      <a href="#demo" style="font-weight:600;color:var(--signal-d)">Automate booking intake</a>
+    </div>
+  </div>
+</section>
+
+<section id="formats" style="background:var(--paper2);padding:var(--s7) 0">
+  <div class="w" style="display:flex;flex-wrap:wrap;gap:48px 80px">
+    <div class="rv" style="flex:1 1 460px;min-width:0">
+      <h2 class="d" style="font-size:clamp(30px,4vw,52px)">Speaks the formats your carriers already use.</h2>
+      <p style="margin:var(--s3) 0 0;max-width:480px;color:var(--ink2)">Contrail reads and writes the standard cargo messages, so carriers see what they expect and your systems keep the record.</p>
+    </div>
+    <div class="rv" style="--i:1;flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:var(--s4)">
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+                  <span class="m" style="font-size:14px;padding:8px 12px;border:1px solid var(--ink);background:#fff">Cargo-IMP FWB</span>
+        
+          <span class="m" style="font-size:14px;padding:8px 12px;border:1px solid var(--ink);background:#fff">Cargo-IMP FHL</span>
+        
+          <span class="m" style="font-size:14px;padding:8px 12px;border:1px solid var(--ink);background:#fff">Cargo-IMP FFM</span>
+        
+          <span class="m" style="font-size:14px;padding:8px 12px;border:1px solid var(--ink);background:#fff">Cargo-IMP FSU</span>
+        
+          <span class="m" style="font-size:14px;padding:8px 12px;border:1px solid var(--ink);background:#fff">Cargo-XML</span>
+        
+          <span class="m" style="font-size:14px;padding:8px 12px;border:1px solid var(--ink);background:#fff">IATA ONE Record</span>
+        
+          <span class="m" style="font-size:14px;padding:8px 12px;border:1px solid var(--ink);background:#fff">e-AWB</span>
+        
+          <span class="m" style="font-size:14px;padding:8px 12px;border:1px solid var(--ink);background:#fff">CASS billing</span>
+        
+      </div>
+      <div style="border-top:1px solid var(--ink)">
+                  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:14px 0;border-bottom:1px solid #B7C2C8"><strong style="font-weight:600">TMS and ERP</strong><span style="color:var(--mute)">Shipments, customers, invoices</span></div>
+        
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:14px 0;border-bottom:1px solid #B7C2C8"><strong style="font-weight:600">Rate sources</strong><span style="color:var(--mute)">Contract sheets, spot rates, tariffs</span></div>
+        
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:14px 0;border-bottom:1px solid #B7C2C8"><strong style="font-weight:600">Airline portals</strong><span style="color:var(--mute)">Booking, status, billing</span></div>
+        
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:14px 0;border-bottom:1px solid #B7C2C8"><strong style="font-weight:600">Email and phone</strong><span style="color:var(--mute)">Shared inboxes, call notes, text</span></div>
+        
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:14px 0;border-bottom:1px solid #B7C2C8"><strong style="font-weight:600">Screening</strong><span style="color:var(--mute)">Sanctions, known consignor, DG</span></div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demo" style="position:relative;overflow:clip">
+  <svg class="par" viewBox="0 0 620 480" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" style="position:absolute;right:0;bottom:0;width:52%;height:100%;pointer-events:none">
+    <path d="M20 470 L600 40" fill="none" stroke="#0A1A26" stroke-opacity=".14" stroke-width="1.5" stroke-dasharray="2 7"/>
+    <path d="M20 470 L600 40" pathLength="1" fill="none" stroke="#C93C0A" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.35 1.2" style="animation:trail 8s linear infinite"/>
+    <path d="M52 478 L632 48" pathLength="1" fill="none" stroke="#0A1A26" stroke-width="3" stroke-linecap="round" stroke-opacity=".6" stroke-dasharray="0.35 1.2" style="animation:trail 8s linear infinite"/>
+    <g style="offset-path:path('M36 474 L616 44');offset-rotate:auto;animation:fly 8s linear infinite"><path transform="scale(1.4) rotate(90) translate(-12,-12)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="#0A1A26"/></g>
+  </svg>
+  <div class="w sec" style="position:relative">
+    <h2 class="d rv" style="font-size:clamp(40px,8vw,112px);max-width:1000px">Forward us a week of RFQs.</h2>
+    <p class="rv" style="--i:1;margin:var(--s4) 0 0;max-width:560px;font-size:19px;color:var(--ink2)">We run them through Contrail and send back the quotes, so you can set them next to what your team sent.</p>
+    <div class="rv" style="--i:2;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;margin-top:var(--s5)">
+      <div style="display:flex;flex-direction:column;gap:6px;flex:1 1 300px;max-width:420px">
+        <label for="cta-email" style="font-size:14px;font-weight:600">Work email</label>
+        <input id="cta-email" type="email" placeholder="you@forwarder.com" style="font:inherit;font-size:16px;padding:13px 14px;border:1px solid var(--ink);border-radius:var(--r);background:#fff;color:var(--ink);box-sizing:border-box;width:100%">
+      </div>
+      <a class="btn" href="#" style="background:var(--signal);color:#fff">Book a demo</a>
+    </div>
+  </div>
+</section>
+
+<footer style="background:var(--ink);color:var(--soft);padding:var(--s6) 0 var(--s5)">
+  <div class="w" style="display:flex;flex-wrap:wrap;gap:40px 64px;justify-content:space-between">
+    <div style="flex:1 1 280px;display:flex;flex-direction:column;gap:14px">
+      <span class="d" style="font-size:28px;color:#fff;letter-spacing:-.03em">contrail</span>
+      <span style="max-width:300px;font-size:15px">Operations software for air freight forwarders and GSAs.</span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:40px 64px;font-size:15px">
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="k" style="color:var(--dim)">Platform</span><a href="#platform">Quote</a><a href="#platform">Book</a><a href="#platform">Document</a><a href="#platform">Screen</a><a href="#track">Track</a><a href="#platform">Settle</a></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="k" style="color:var(--dim)">Company</span><a href="#">About</a><a href="#">Careers</a><a href="#demo">Contact</a></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="k" style="color:var(--dim)">Legal</span><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Security</a></div>
+    </div>
+  </div>
+  <div class="w" style="margin-top:var(--s6);padding-top:20px;border-top:1px solid rgba(255,255,255,.18);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:13px;color:var(--dim)">
+    <span>© 2026 Contrail</span>
+    <span>Rates, flights, cut-offs and shipment data on this page are samples.</span>
+  </div>
+</footer>
+
+</div>
+<script src="assets/js/film.js" defer></script>
+</body>
+</html>
